@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NethmiraSanithu18 Solutions</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fa;
+    color: #202b3c;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #17243a;
+    color: white;
+    position: fixed;
+    padding: 25px 18px;
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 45px;
+    color: #55b8ff;
+    line-height: 1.5;
+}
+
+.menu a {
+    display: block;
+    color: #c5d0df;
+    text-decoration: none;
+    padding: 15px;
+    margin: 7px 0;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #263d5d;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 35px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.owner {
+    background: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #173b68, #267bc0);
+    color: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+}
+
+.welcome h2 {
+    margin-bottom: 10px;
+}
+
+.section-title {
+    margin: 30px 0 20px;
+    font-size: 21px;
+}
+
+.business-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+}
+
+.business-card {
+    background: white;
+    border-radius: 13px;
+    padding: 25px;
+    border: 1px solid #e6eaf0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+}
+
+.business-card h3 {
+    margin-bottom: 15px;
+    color: #173b68;
+}
+
+.status {
+    display: inline-block;
+    background: #e1f7e9;
+    color: #168447;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.business-card p {
+    margin: 10px 0;
+    color: #687589;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.business-card a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #1675c4;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.add-card {
+    border: 2px dashed #aabbd0;
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    color: #2779ba;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 13px;
+    transition: 0.3s;
+}
+
+.add-card:hover {
+    background: #eaf3fc;
+    border-color: #2779ba;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 27, 45, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #173b68;
+    margin-bottom: 22px;
+}
+
+.modal-content label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.modal-content input,
+.modal-content select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd5e1;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.save-btn {
+    width: 100%;
+    padding: 13px;
+    background: #176db0;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    margin-top: 22px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.save-btn:hover {
+    background: #12558b;
+}
+
+.close-btn {
+    position: absolute;
+    right: 20px;
+    top: 18px;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: #687589;
+}
+
+footer {
+    margin-top: 60px;
+    text-align: center;
+    color: #8994a5;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 65px;
+        padding: 15px 5px;
+    }
+
+    .logo {
+        font-size: 10px;
+        overflow: hidden;
+    }
+
+    .menu a {
+        font-size: 11px;
+        padding: 12px 5px;
+        text-align: center;
+    }
+
+    .main {
+        margin-left: 65px;
+        padding: 18px;
+    }
+
+    .header h1 {
+        font-size: 19px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="logo">
+        NETHMIRASANITHU18<br>
+        SOLUTIONS
+    </div>
+
+    <nav class="menu">
+        <a href="/" class="active">Dashboard</a>
+        <a href="#businesses">My Businesses</a>
+        <a href="/analytics">Analytics</a>
+        <a href="#reports">Reports</a>
+        <a href="#settings">Settings</a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+    <header class="header">
+        <h1>Dashboard</h1>
+        <div class="owner">OWNER</div>
+    </header>
+
+    <section class="welcome">
+        <h2>Welcome to Nethmira Solutions</h2>
+        <p>Your Business Management & Intelligence Center.</p>
+    </section>
+
+    <h2 class="section-title" id="businesses">
+        My Businesses
+    </h2>
+
+    <div class="business-grid">
+
+        {% for business in businesses %}
+
+        <div class="business-card">
+
+            <h3>{{ business.name }}</h3>
+
+            <span class="status">
+                {{ business.status }}
+            </span>
+
+            <p>Category: {{ business.category }}</p>
+
+            <p>Website: {{ business.website }}</p>
+
+            {% if business.website %}
+            <a href="{{ business.website }}" target="_blank" rel="noopener noreferrer">
+                Visit Website →
+            </a>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        <button class="add-card" type="button" onclick="openModal()">
+            + Add New Business
+        </button>
+
+    </div>
+
+    <footer>
+        © 2026 NethmiraSanithu18 Solutions.
+        All Rights Reserved.
+    </footer>
+
+</main>
+
+<!-- ADD BUSINESS WINDOW -->
+
+<div class="modal" id="businessModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeModal()">&times;</button>
+
+        <h2>Add New Business</h2>
+
+        <form action="/add-business" method="POST">
+
+            <label>Business Name</label>
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter business name"
+                required
+            >
+
+            <label>Website URL</label>
+            <input
+                type="url"
+                name="website"
+                placeholder="https://example.com"
+            >
+
+            <label>Business Category</label>
+
+            <select name="category" required>
+                <option value="">Select Category</option>
+                <option value="Education">Education</option>
+                <option value="Technology">Technology</option>
+                <option value="Business">Business</option>
+                <option value="E-Commerce">E-Commerce</option>
+                <option value="Services">Services</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <button type="submit" class="save-btn">
+                Save Business
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function openModal() {
+    document.getElementById("businessModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("businessModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+    const modal = document.getElementById("businessModal");
+
+    if (event.target === modal) {
+        closeModal();
+    }
+};
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeModal();
+    }
+});
+
+</script>
+
+</body>
+</html>
